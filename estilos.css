@@ -1,0 +1,697 @@
+/* Aquí guardo los colores y cosas que repito, así los cambio en un solo lugar */
+:root {
+    /* Los azules, del más oscuro al más clarito */
+    --color-marino: #092b4c;
+    --color-azul: #164e80;
+    --color-azul-medio: #23699e;
+    --color-azul-claro: #9bd5ff;
+    --color-azul-suave: #c8e3fa;
+    /* Color de las filas pares de la tabla */
+    --color-fila: #eaf3fc;
+    /* Color de fondo de toda la página */
+    --color-fondo: #f2f6fa;
+    /* Color de los bordes */
+    --color-borde: #b5c9dc;
+    /* Color del texto normal */
+    --color-texto: #263746;
+    --color-blanco: #fff;
+    /* Rojo para errores y verde para cuando está bien */
+    --color-error: #c62828;
+    --color-exito: #2e7d32;
+    /* Tipo de letra */
+    --fuente-base: Arial, Helvetica, sans-serif;
+    /* Sombrita suave para las cajas */
+    --sombra: 0 3px 12px rgba(0, 0, 0, 0.08);
+    /* PRÁCTICA 8.2.10: curva de aceleración que arranca rápido y frena suave (ease-out) */
+    --curva-suave: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Selector universal (*): quita márgenes y rellenos por defecto en todos los elementos */
+* {
+    margin: 0;
+    padding: 0;
+    /* Así el padding y el borde no agrandan las cajas */
+    box-sizing: border-box;
+}
+
+html {
+    /* Cuando das click en el menú, baja suavecito en vez de saltar */
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--fuente-base);
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    /* Espacio entre líneas para que se lea mejor */
+    line-height: 1.7;
+}
+
+/* Primero se diseña para celular: todo en una sola columna, uno debajo del otro */
+.pagina {
+    display: grid;
+    grid-template-columns: 1fr;
+    /* Orden de las partes: encabezado, menú, hero, contenido y pie */
+    grid-template-areas:
+        "encabezado"
+        "menu"
+        "hero"
+        "contenido"
+        "pie";
+}
+
+.encabezado {
+    /* Lo ubica en la zona "encabezado" de la grilla */
+    grid-area: encabezado;
+    background-color: var(--color-marino);
+    color: var(--color-blanco);
+    text-align: center;
+    padding: 2.5rem 1.25rem;
+}
+
+.encabezado__titulo {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.encabezado__texto {
+    font-size: 1.1rem;
+    color: var(--color-azul-suave);
+}
+
+/* PRÁCTICA 8.2.9: iconos SVG inline */
+/* Todos los SVG comparten esta clase: aquí se controla el color (stroke/fill) y el tamaño */
+.icono {
+    /* Tamaño por defecto; se cambia con las clases --logo, --menu y --control */
+    width: 1.5rem;
+    height: 1.5rem;
+    /* Los iconos se dibujan con línea (stroke) y sin relleno */
+    fill: none;
+    /* currentColor = usa el mismo color del texto donde esté el icono */
+    stroke: currentColor;
+    stroke-width: 2;
+    /* Puntas y esquinas redondeadas */
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Variante con relleno (como el triángulo de reproducir) */
+.icono--relleno {
+    fill: currentColor;
+}
+
+/* Logotipo del encabezado: se centra arriba del título y se pinta con stroke desde el CSS */
+.icono--logo {
+    display: block;
+    width: 3.5rem;
+    height: 3.5rem;
+    margin: 0 auto 0.75rem;
+    stroke: var(--color-azul-claro);
+    stroke-width: 1.5;
+}
+
+/* Iconos del menú: pequeños, del mismo color del texto, y cambian con el hover del enlace */
+.icono--menu {
+    width: 1.1rem;
+    height: 1.1rem;
+    flex-shrink: 0;
+}
+
+/* Iconos pequeños de los botones del video */
+.icono--control {
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+/* Menú */
+.menu {
+    grid-area: menu;
+    background-color: var(--color-azul);
+    padding: 1rem;
+    text-align: center;
+}
+
+.menu__lista {
+    /* Quita los puntitos de la lista */
+    list-style: none;
+    /* Con flex acomodo los links; en celular van uno debajo del otro */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex-wrap: wrap;
+    /* Espacio entre cada link */
+    gap: 0.75rem;
+}
+
+.menu__enlace {
+    color: var(--color-blanco);
+    /* Quita el subrayado del link */
+    text-decoration: none;
+    font-weight: bold;
+    /* Icono y texto en una misma fila, alineados al centro */
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    /* El cambio de color no es brusco, tarda 0.3 segundos */
+    transition: color 0.3s;
+}
+
+/* Cuando pasas el mouse por encima, cambia a azul clarito */
+.menu__enlace:hover {
+    color: var(--color-azul-claro);
+}
+
+/* Resalta el enlace del menú cuando se navega con teclado (Tab) */
+.menu__enlace:focus-visible {
+    outline: 2px solid var(--color-azul-claro);
+    outline-offset: 3px;
+    border-radius: 0.25rem;
+}
+
+/* Sección Hero con video de fondo y capa overlay */
+.hero {
+    grid-area: hero;
+    /* Sirve como punto de referencia para los elementos con position: absolute */
+    position: relative;
+    min-height: 24rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5rem 1.25rem;
+    /* Evita que el video o elementos internos se salgan del contenedor */
+    overflow: hidden;
+    background-color: var(--color-marino);
+    color: var(--color-blanco);
+}
+
+/* Video de fondo ajustado a todo el espacio del Hero */
+.hero__video {
+    position: absolute;
+    /* Equivale a top: 0, right: 0, bottom: 0 y left: 0 */
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    /* Cubre todo el contenedor manteniendo proporción y recortando excedentes */
+    object-fit: cover;
+    /* Capa base del Hero */
+    z-index: 0;
+}
+
+/* Capa semitransparente encima del video para mejorar la lectura del texto */
+.hero__overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(9, 43, 76, 0.58);
+    /* Queda por encima del video (0) y debajo del contenido (2) */
+    z-index: 1;
+}
+
+/* Contenido principal del Hero */
+.hero__contenido {
+    position: relative;
+    /* Se coloca al frente del video y del overlay */
+    z-index: 2;
+    max-width: 45rem;
+    text-align: center;
+}
+
+.hero__titulo {
+    font-size: 1.75rem;
+    line-height: 1.25;
+    margin-bottom: 0.75rem;
+}
+
+.hero__texto {
+    font-size: 1.05rem;
+    color: var(--color-azul-suave);
+    margin-bottom: 1.5rem;
+}
+
+.hero__boton {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    font-weight: bold;
+    text-decoration: none;
+    color: var(--color-blanco);
+    background-color: var(--color-azul);
+    border-radius: 0.5rem;
+    transition: background-color 0.2s, transform 0.25s var(--curva-suave);
+}
+
+.hero__boton:hover {
+    background-color: var(--color-azul-medio);
+    /* PRÁCTICA 8.2.10: sube un poquito con curva ease-out */
+    transform: translateY(-0.2rem);
+}
+
+.hero__boton:focus-visible {
+    outline: 3px solid var(--color-azul-claro);
+    outline-offset: 3px;
+}
+
+/* PRÁCTICA 8.2.8: controles del video (pausa y sonido) */
+/* Los dos botones van pegados abajo a la derecha del Hero, por encima de todo (z-index: 3) */
+.hero__controles {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 3;
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* Botón redondo, de 48px para que sea fácil de tocar en el celular */
+.hero__control {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    color: var(--color-blanco);
+    background-color: rgba(9, 43, 76, 0.75);
+    border: 2px solid var(--color-azul-claro);
+    border-radius: 50%;
+    cursor: pointer;
+    /* Solo se anima el color de fondo, que es rápido de dibujar */
+    transition: background-color 0.2s ease-out;
+}
+
+.hero__control:hover {
+    background-color: var(--color-azul-medio);
+}
+
+/* Borde bien visible cuando se llega al botón con el teclado (Tab) */
+.hero__control:focus-visible {
+    outline: 3px solid var(--color-blanco);
+    outline-offset: 3px;
+}
+
+/* Cada botón tiene dos iconos: se muestra uno según aria-pressed */
+.hero__control .icono--estado-activo {
+    display: none;
+}
+
+.hero__control[aria-pressed="true"] .icono--estado-normal {
+    display: none;
+}
+
+.hero__control[aria-pressed="true"] .icono--estado-activo {
+    display: block;
+}
+
+/* Efecto de "presionado" que activa el script al hacer click (solo usa transform) */
+.hero__control--pulso {
+    animation: pulso 0.25s ease-out;
+}
+
+/* Contenido */
+.contenido {
+    grid-area: contenido;
+    /* Evita que el contenido se desborde de la grilla */
+    min-width: 0;
+    width: 100%;
+    /* Que no se estire más de 1100px aprox. */
+    max-width: 68.75rem;
+    /* Lo centra en la pantalla */
+    margin: 1.875rem auto;
+    padding: 0.75rem;
+}
+
+/* Cada sección es como una cajita blanca */
+.seccion {
+    background-color: var(--color-blanco);
+    padding: 1rem;
+    margin-bottom: 1.875rem;
+    /* Esquinas redondeadas */
+    border-radius: 0.75rem;
+    box-shadow: var(--sombra);
+}
+
+.seccion__titulo {
+    color: var(--color-azul);
+    font-size: 1.5rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.5rem;
+    /* La línea azul clarita debajo del título */
+    border-bottom: 3px solid var(--color-azul-claro);
+}
+
+.seccion__texto {
+    margin-bottom: 1rem;
+    /* Texto parejo por los dos lados */
+    text-align: justify;
+}
+
+.articulo {
+    margin: 1.5rem 0;
+}
+
+.articulo__titulo {
+    color: var(--color-azul-medio);
+    font-size: 1.3rem;
+    margin-bottom: 0.75rem;
+}
+
+/* Imágenes */
+.imagen {
+    display: block;
+    /* Ocupa todo el ancho posible pero sin pasarse de 550px aprox. */
+    width: 100%;
+    max-width: 34.375rem;
+    /* El alto se ajusta solo para que no se deforme */
+    height: auto;
+    /* Centrada con espacio arriba y abajo */
+    margin: 1.5rem auto;
+    border-radius: 0.625rem;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+}
+
+/* Tabla */
+.tabla {
+    width: 100%;
+    /* Junta los bordes para que no se vean dobles */
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    background-color: var(--color-blanco);
+    /* Letra chiquita en celular para que quepa */
+    font-size: 0.75rem;
+}
+
+/* Los títulos y las celdas comparten borde y espacio */
+.tabla__encabezado,
+.tabla__celda {
+    border: 1px solid var(--color-borde);
+    padding: 0.5rem;
+    text-align: left;
+    /* Si una palabra es muy larga, la corta para que no rompa la tabla */
+    overflow-wrap: break-word;
+}
+
+/* Los títulos van en azul con letra blanca */
+.tabla__encabezado {
+    background-color: var(--color-azul);
+    color: var(--color-blanco);
+}
+
+/* Las filas pares tienen otro color para que sea más fácil leer */
+.tabla__fila:nth-child(even) {
+    background-color: var(--color-fila);
+}
+
+/* PRÁCTICA 8.2.10: 
+
+/* Botones del video: se encogen un poquito y vuelven */
+@keyframes pulso {
+    0% { transform: scale(1); }
+    50% { transform: scale(0.88); }
+    100% { transform: scale(1); }
+}
+
+/* Formulario */
+.campo {
+    /* Espacio entre un campo y el siguiente */
+    margin-bottom: 1.1rem;
+}
+
+/* El texto que dice qué va en cada campo (Nombre, Correo, etc.) */
+.campo__etiqueta {
+    display: block;
+    font-weight: bold;
+    color: var(--color-azul);
+    margin-bottom: 0.25rem;
+}
+
+/* La cajita donde se escribe */
+.campo__entrada {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    /* Usa la misma letra del resto de la página */
+    font: inherit;
+    color: var(--color-texto);
+    background-color: var(--color-blanco);
+    border: 1px solid var(--color-borde);
+    border-radius: 0.5rem;
+    /* Que el cambio de borde y sombra sea suave */
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Cuando haces click para escribir en el campo */
+.campo__entrada:focus {
+    /* Quita el borde feo por defecto del navegador */
+    outline: none;
+    border-color: var(--color-azul-medio);
+    /* Un brillito azul alrededor */
+    box-shadow: 0 0 0 3px var(--color-azul-suave);
+}
+
+/* Destaca claramente el campo cuando se llega a él usando el teclado */
+.campo__entrada:focus-visible {
+    outline: 2px solid var(--color-marino);
+    outline-offset: 2px;
+    border-color: var(--color-azul);
+    box-shadow: 0 0 0 4px var(--color-azul-suave);
+}
+
+/* El textito de ayuda debajo del campo */
+.campo__ayuda {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--color-texto);
+    margin-top: 0.25rem;
+}
+
+/* Los errores están ocultos hasta que el campo sea inválido */
+.campo__error {
+    /* Escondido por defecto */
+    display: none;
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: var(--color-error);
+    margin-top: 0.25rem;
+}
+
+/* :user-invalid / :user-valid se activan solo después de que la persona toca el campo */
+/* Si el campo está mal: borde rojo y fondo rosadito */
+.campo__entrada:user-invalid {
+    border-color: var(--color-error);
+    background-color: #fff6f6;
+}
+
+/* Si está mal y además lo estás escribiendo: brillo rojo */
+.campo__entrada:user-invalid:focus,
+.campo__entrada:user-invalid:focus-visible {
+    outline: 2px solid var(--color-error);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 3px #f8c9c9;
+}
+
+/* Si está bien: borde verde y fondo verdecito (igual de intenso que el rojo) */
+.campo__entrada:user-valid {
+    border-color: var(--color-exito);
+    background-color: #f3fbf3;
+}
+
+/* Si está bien y además lo estás escribiendo: brillo verde (igual que el rojo) */
+.campo__entrada:user-valid:focus,
+.campo__entrada:user-valid:focus-visible {
+    outline: 2px solid var(--color-exito);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 3px #c5e6c7;
+}
+
+/* Si el campo está mal, se muestra el mensaje de error que viene después */
+.campo__entrada:user-invalid ~ .campo__error {
+    display: block;
+}
+
+/* Y se esconde el texto de ayuda para no mostrar las dos cosas */
+.campo__entrada:user-invalid ~ .campo__ayuda {
+    display: none;
+}
+
+/* Campo vacío → mensaje "obligatorio"; campo con texto → mensaje de formato */
+/* Si está vacío, no muestra el error de formato */
+.campo__entrada:user-invalid:placeholder-shown ~ .campo__error--formato {
+    display: none;
+}
+
+/* Si ya tiene texto, no muestra el error de "obligatorio" */
+.campo__entrada:user-invalid:not(:placeholder-shown) ~ .campo__error--vacio {
+    display: none;
+}
+
+/* Control deslizante */
+/* La barra del presupuesto con sus números a los lados */
+.presupuesto {
+    display: flex;
+    /* Todo alineado al centro verticalmente */
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.presupuesto input {
+    /* La barra ocupa todo el espacio que sobra */
+    flex: 1;
+    /* Pinta la barra del azul de la página */
+    accent-color: var(--color-azul);
+}
+
+/* Hace visible el enfoque por teclado en el control deslizante */
+.presupuesto input:focus-visible {
+    outline: 2px solid var(--color-marino);
+    outline-offset: 4px;
+    border-radius: 0.25rem;
+}
+
+.presupuesto span {
+    font-weight: bold;
+    color: var(--color-azul);
+}
+
+/* Botón */
+.boton {
+    width: 100%;
+    padding: 0.75rem;
+    font: inherit;
+    font-weight: bold;
+    color: var(--color-blanco);
+    background-color: var(--color-azul);
+    /* Sin borde */
+    border: none;
+    border-radius: 0.5rem;
+    /* Cambia el cursor a la manito */
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+/* Al pasar el mouse el botón se aclara un poco */
+.boton:hover {
+    background-color: var(--color-azul-medio);
+}
+
+/* Cuando navegas con el teclado (Tab), se le pone un borde para que se vea dónde estás */
+.boton:focus-visible {
+    outline: 3px solid var(--color-azul-claro);
+    outline-offset: 2px;
+}
+
+/* Pie de página */
+.pie {
+    grid-area: pie;
+    background-color: var(--color-marino);
+    color: var(--color-blanco);
+    text-align: center;
+    padding: 1.875rem 1.25rem;
+}
+
+.pie__titulo {
+    margin-bottom: 0.5rem;
+}
+
+.pie__texto {
+    margin: 0.5rem 0;
+    color: var(--color-azul-suave);
+}
+
+/* Responsive */
+/* Esto hace que la página se vea bien en celular, tablet y computadora */
+
+/* Desde 480px: menú en fila */
+@media (min-width: 30em) {
+    /* Los links del menú ahora van uno al lado del otro */
+    .menu__lista { flex-direction: row; gap: 1rem; }
+    /* Todo un poquito más grande */
+    .encabezado__titulo { font-size: 1.8rem; }
+    .hero__titulo { font-size: 2.1rem; }
+    .seccion { padding: 1.25rem; }
+    .tabla { font-size: 0.85rem; }
+    .tabla__encabezado, .tabla__celda { padding: 0.75rem; }
+}
+
+/* Desde 768px: menú a la izquierda */
+@media (min-width: 48em) {
+    /* Ahora son 2 columnas: el menú chiquito a un lado y el contenido más grande */
+    .pagina {
+        grid-template-columns: minmax(10rem, 1fr) 3fr;
+        grid-template-areas:
+            "encabezado encabezado"
+            "menu hero"
+            "menu contenido"
+            "pie pie";
+    }
+    /* Los links del menú vuelven a ir uno debajo del otro */
+    .menu__lista { flex-direction: column; justify-content: flex-start; }
+    .hero { min-height: 28rem; }
+    .contenido { padding: 1.25rem; }
+}
+
+/* Desde 1024px: menú arriba otra vez */
+@media (min-width: 64em) {
+    /* Vuelve a una sola columna con el menú arriba */
+    .pagina {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "encabezado"
+            "menu"
+            "hero"
+            "contenido"
+            "pie";
+    }
+    /* En pantalla grande todo es más grande y con más espacio */
+    .encabezado__titulo { font-size: 2.3rem; }
+    .menu__lista { flex-direction: row; justify-content: center; gap: 1.875rem; }
+    .hero { min-height: 32rem; }
+    .hero__titulo { font-size: 2.5rem; }
+    .seccion { padding: 1.875rem; }
+    .seccion__titulo { font-size: 1.8rem; }
+    .tabla { font-size: 1rem; }
+    .tabla__encabezado, .tabla__celda { padding: 1rem; }
+}
+
+/* PRÁCTICA 8.2.10: Animación de imágenes al pasar el cursor */
+
+/* 1. Línea temporal (@keyframes) usando solo transform y opacity (60 FPS) */
+@keyframes flotar-imagen {
+    0% {
+        opacity: 0.92;
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: translateY(-0.5rem) scale(1.02);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(-0.35rem) scale(1.015);
+    }
+}
+
+/* 2. Estilo base de las imágenes */
+.imagen {
+    display: block;
+    width: 100%;
+    max-width: 34.375rem;
+    margin: 1.5rem auto;
+    border-radius: 0.75rem;
+    box-shadow: var(--sombra);
+    /* Avisa a la GPU que se va a transformar para garantizar 60 FPS */
+    will-change: transform, opacity;
+}
+
+/* 3. Activa los @keyframes con la curva cubic-bezier al pasar el cursor */
+.imagen:hover {
+    /* Usa tu variable --curva-suave: cubic-bezier(0.22, 1, 0.36, 1) */
+    animation: flotar-imagen 0.55s var(--curva-suave) forwards;
+}
+
+/* 4. Accesibilidad obligatoria (25 pts de la rúbrica) */
+@media (prefers-reduced-motion: reduce) {
+    .imagen,
+    .imagen:hover,
+    .hero__boton,
+    .hero__control--pulso {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+    }
+}

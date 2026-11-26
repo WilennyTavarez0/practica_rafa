@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Para que se vean bien las tildes y la ñ -->
+    <meta charset="utf-8">
+    <!-- Hace que la página se adapte al celular -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- El título que sale en la pestaña del navegador -->
+    <title>Ciencia y El Cerebro Humano</title>
+    <!-- Aquí se conecta el archivo de estilos (CSS) -->
+    <link rel="stylesheet" href="estilos.css">
+    <!-- Aquí se conecta el script de los controles del Hero (defer = espera a que cargue el HTML) -->
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+<!-- Caja grande que envuelve toda la página -->
+<div class="pagina">
+
+    <!-- ENCABEZADO: el título principal de arriba -->
+    <header class="encabezado">
+        <!-- PRÁCTICA 8.2.9: logotipo en SVG inline color y tamaño los controla el CSS) -->
+        <svg class="icono icono--logo" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/>
+            <path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/>
+            <path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/>
+        </svg>
+        <h1 class="encabezado__titulo">Ciencia y El Cerebro Humano</h1>
+        <p class="encabezado__texto">Explorando los misterios del órgano más complejo del cuerpo humano.</p>
+    </header>
+
+    <!-- los links para moverse por la página -->
+    <nav class="menu" aria-label="Navegación principal">
+        <ul class="menu__lista">
+            <!-- Cada href con # te lleva a la sección que tenga ese mismo id -->
+            <!-- PRÁCTICA 8.2.9: cada enlace lleva un icono SVG inline antes del texto -->
+            <li><a class="menu__enlace" href="#Introduccion"><svg class="icono icono--menu" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Introducción</a></li>
+            <li><a class="menu__enlace" href="#Anatomia"><svg class="icono icono--menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>Anatomía</a></li>
+            <li><a class="menu__enlace" href="#Funcionamiento"><svg class="icono icono--menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg>Funcionamiento</a></li>
+            <li><a class="menu__enlace" href="#Capacidades"><svg class="icono icono--menu" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>Capacidades</a></li>
+            <li><a class="menu__enlace" href="#Contacto"><svg class="icono icono--menu" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>Contacto</a></li>
+        </ul>
+    </nav>
+
+    <!-- SECCIÓN HERO: video de fondo optimizado, poster, overlay y texto principal -->
+    <section class="hero" aria-label="Presentación del proyecto comercial">
+        <!-- autoplay: inicia solo | muted: sin sonido (necesario para autoplay) | loop: se repite | playsinline: evita pantalla completa automática en móviles -->
+        <video class="hero__video" autoplay muted loop playsinline poster="imagenes/hero-poster.jpg">
+            <!-- Se incluyen formatos webm y mp4 para mayor compatibilidad y menor peso -->
+            <source src="videos/cerebro-fondo.webm" type="video/webm">
+            <source src="imagenes/cerebro.mp4" type="video/mp4">
+            Tu navegador no soporta la reproducción de video HTML5.
+        </video>
+
+        <!-- Capa oscura semitransparente para mejorar el contraste del texto sobre el video -->
+        <div class="hero__overlay" aria-hidden="true"></div>
+
+        <!-- Contenido principal sobre el video -->
+        <div class="hero__contenido">
+            <h2 class="hero__titulo">Divulgación y Soluciones Científicas</h2>
+            <p class="hero__texto">Conocimiento neurológico aplicado, recursos visuales y asesoría para tu proyecto.</p>
+            <a class="hero__boton" href="#Contacto">Solicitar consulta</a>
+        </div>
+
+        <!-- PRÁCTICA 8.2.8: controles accesibles del video (el script.js cambia aria-pressed y aria-label) -->
+        <div class="hero__controles" role="group" aria-label="Controles del video de fondo">
+            <!-- Botón de pausa: aria-pressed="true" significa que el video está pausado -->
+            <button class="hero__control" id="botonPausa" type="button" aria-pressed="false" aria-label="Pausar video">
+                <!-- Dos iconos SVG: el CSS muestra uno u otro según aria-pressed -->
+                <svg class="icono icono--control icono--estado-normal" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8 5v14M16 5v14"/>
+                </svg>
+                <svg class="icono icono--control icono--relleno icono--estado-activo" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6 4l14 8-14 8z"/>
+                </svg>
+            </button>
+
+            <!-- Botón de sonido: empieza en aria-pressed="true" porque el video arranca silenciado -->
+            <button class="hero__control" id="botonSonido" type="button" aria-pressed="true" aria-label="Activar audio del video">
+                <svg class="icono icono--control icono--estado-normal" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M11 5 6 9H2v6h4l5 4z"/>
+                    <path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>
+                </svg>
+                <svg class="icono icono--control icono--estado-activo" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M11 5 6 9H2v6h4l5 4z"/>
+                    <path d="M22 9l-6 6M16 9l6 6"/>
+                </svg>
+            </button>
+        </div>
+    </section>
+
+    <!-- CONTENIDO PRINCIPAL: aquí va todo lo importante de la página -->
+    <main class="contenido">
+
+        <!-- SECCIÓN 1: Introducción -->
+        <section class="seccion" id="Introduccion">
+            <h2 class="seccion__titulo">¿Qué es el cerebro humano?</h2>
+            <article class="articulo">
+                <h3 class="articulo__titulo">El centro de control del organismo</h3>
+                <p class="seccion__texto">
+                    El cerebro humano es el órgano principal del sistema nervioso central. Se encarga de procesar
+                    información, controlar los movimientos, regular funciones del organismo y permitir actividades
+                    como pensar, aprender, recordar y sentir emociones.
+                </p>
+                <p class="seccion__texto">
+                    Está formado por miles de millones de neuronas que se comunican mediante conexiones
+                    especializadas, haciendo posible el funcionamiento de nuestro cuerpo y nuestra mente.
+                </p>
+                <!-- Imagen del cerebro (el alt es el texto que se lee si no carga la imagen) -->
+                <img class="imagen" src="imagenes/cerebro.png" alt="Ilustración científica del cerebro humano">
+
+                <h3 class="articulo__titulo">¿Por qué es tan importante?</h3>
+                <p class="seccion__texto">
+                    El cerebro coordina numerosas actividades del organismo. Gracias a él podemos interpretar
+                    nuestro entorno, tomar decisiones, resolver problemas y adaptarnos a diferentes situaciones.
+                </p>
+            </article>
+        </section>
+
+        <!-- SECCIÓN 2: Anatomía -->
+        <section class="seccion" id="Anatomia">
+            <h2 class="seccion__titulo">Anatomía del cerebro humano</h2>
+            <article class="articulo">
+                <h3 class="articulo__titulo">Los hemisferios cerebrales</h3>
+                <p class="seccion__texto">
+                    El cerebro está dividido en dos hemisferios principales: el hemisferio izquierdo y el
+                    hemisferio derecho. Ambos están conectados y trabajan de manera coordinada.
+                </p>
+
+                <h3 class="articulo__titulo">Los lóbulos cerebrales</h3>
+                <p class="seccion__texto">
+                    Cada hemisferio contiene diferentes regiones conocidas como lóbulos, que participan en
+                    distintas funciones.
+                </p>
+
+                <!-- Aquí explicamos cada lóbulo, uno por uno (con h4 porque son subtítulos más pequeños) -->
+                <h4 class="articulo__titulo">Lóbulo frontal</h4>
+                <p class="seccion__texto">
+                    Participa en la planificación, la toma de decisiones, el control de movimientos voluntarios
+                    y otras funciones cognitivas.
+                </p>
+
+                <h4 class="articulo__titulo">Lóbulo parietal</h4>
+                <p class="seccion__texto">
+                    Procesa información relacionada con el tacto, la temperatura y la orientación espacial.
+                </p>
+
+                <h4 class="articulo__titulo">Lóbulo temporal</h4>
+                <p class="seccion__texto">
+                    Interviene en la memoria, la comprensión del lenguaje y el procesamiento de sonidos.
+                </p>
+
+                <h4 class="articulo__titulo">Lóbulo occipital</h4>
+                <p class="seccion__texto">
+                    Se especializa principalmente en el procesamiento de la información visual.
+                </p>
+
+                <!-- Imagen de las partes del cerebro -->
+                <img class="imagen" src="imagenes/partes-del-cerebro.png"
+                     alt="Ilustración de los hemisferios y lóbulos del cerebro">
+            </article>
+        </section>
+
+        <!-- SECCIÓN 3: Cómo funciona -->
+        <section class="seccion" id="Funcionamiento">
+            <h2 class="seccion__titulo">¿Cómo funciona el cerebro humano?</h2>
+
+            <!-- Primer artículo: neuronas y cómo se pasan la información -->
+            <article class="articulo">
+                <h3 class="articulo__titulo">La comunicación entre neuronas</h3>
+                <p class="seccion__texto">
+                    El cerebro funciona mediante una compleja red de neuronas que transmiten información a través
+                    de señales eléctricas y químicas. Estas células nerviosas permiten que podamos pensar, sentir,
+                    aprender y reaccionar ante diferentes situaciones.
+                </p>
+                <!-- Imagen de las conexiones entre neuronas -->
+                <img class="imagen" src="imagenes/conexiones-neuronales.png"
+                     alt="Ilustración de las conexiones entre neuronas">
+
+                <h3 class="articulo__titulo">¿Cómo se transmite la información?</h3>
+                <p class="seccion__texto">
+                    Cuando una neurona recibe un estímulo, puede generar un impulso eléctrico que viaja a través
+                    de ella. Al llegar a su extremo, se liberan sustancias químicas llamadas neurotransmisores,
+                    que transmiten el mensaje a otras neuronas.
+                </p>
+            </article>
+
+            <!-- Segundo artículo: las regiones del cerebro -->
+            <article class="articulo">
+                <h3 class="articulo__titulo">El papel de las diferentes regiones cerebrales</h3>
+                <p class="seccion__texto">
+                    El cerebro está organizado en distintas regiones que participan en funciones específicas.
+                    Sin embargo, estas áreas trabajan de manera coordinada para controlar las actividades del
+                    organismo.
+                </p>
+            </article>
+        </section>
+
+        <!-- SECCIÓN 4: Capacidades (aquí está la tabla) -->
+        <section class="seccion" id="Capacidades">
+            <h2 class="seccion__titulo">Capacidades del cerebro humano</h2>
+            <p class="seccion__texto">
+                El cerebro humano posee diferentes capacidades que nos permiten aprender, recordar, crear y
+                adaptarnos al entorno.
+            </p>
+
+            <!-- Empieza la tabla -->
+            <table class="tabla">
+                <!-- Parte de arriba de la tabla (los títulos) -->
+                <thead>
+                    <!-- Primera fila: un título que ocupa las 4 columnas (colspan="4") -->
+                    <tr class="tabla__fila">
+                        <th class="tabla__encabezado" colspan="4">Capacidades del cerebro humano</th>
+                    </tr>
+                    <!-- Segunda fila: el nombre de cada columna -->
+                    <tr class="tabla__fila">
+                        <th class="tabla__encabezado">Clasificación</th>
+                        <th class="tabla__encabezado">Capacidad</th>
+                        <th class="tabla__encabezado">Descripción</th>
+                        <th class="tabla__encabezado">Importancia</th>
+                    </tr>
+                </thead>
+                <!-- Cuerpo de la tabla (los datos) -->
+                <tbody>
+                    <tr class="tabla__fila">
+                        <!-- rowspan="3" hace que esta celda ocupe 3 filas hacia abajo -->
+                        <td class="tabla__celda" rowspan="3">Procesos cognitivos</td>
+                        <td class="tabla__celda">Memoria</td>
+                        <td class="tabla__celda">Permite almacenar y recuperar información</td>
+                        <td class="tabla__celda">Facilita recordar experiencias y conocimientos</td>
+                    </tr>
+                    <!-- Esta fila no lleva "Clasificación" porque la celda de arriba ya la cubre -->
+                    <tr class="tabla__fila">
+                        <td class="tabla__celda">Aprendizaje</td>
+                        <td class="tabla__celda">Permite adquirir nuevos conocimientos y habilidades</td>
+                        <td class="tabla__celda">Ayuda a adaptarnos a diferentes situaciones</td>
+                    </tr>
+                    <!-- Igual aquí, la clasificación ya está arriba -->
+                    <tr class="tabla__fila">
+                        <td class="tabla__celda">Creatividad</td>
+                        <td class="tabla__celda">Permite generar ideas y soluciones originales</td>
+                        <td class="tabla__celda">Favorece la innovación y la imaginación</td>
+                    </tr>
+                    <!-- Esta fila ya es otra clasificación distinta, por eso trae sus 4 celdas -->
+                    <tr class="tabla__fila">
+                        <td class="tabla__celda">Adaptación cerebral</td>
+                        <td class="tabla__celda">Neuroplasticidad</td>
+                        <td class="tabla__celda">Permite modificar las conexiones neuronales</td>
+                        <td class="tabla__celda">Facilita la adaptación a experiencias y aprendizajes</td>
+                    </tr>
+                </tbody>
+                <!-- Parte de abajo de la tabla (el total) -->
+                <tfoot>
+                    <tr class="tabla__fila">
+                        <!-- Esta celda ocupa 3 columnas y la otra se queda con el número -->
+                        <td class="tabla__celda" colspan="3">Total de capacidades presentadas</td>
+                        <td class="tabla__celda">4</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </section>
+
+        <!-- SECCIÓN 5: Formulario de contacto -->
+        <section class="seccion" id="Contacto">
+            <h2 class="seccion__titulo">Formulario de Contacto</h2>
+            <article class="articulo">
+                <h3 class="articulo__titulo">Envíos y consultas comerciales</h3>
+                <p class="seccion__texto">Por favor, completa los siguientes datos obligatorios para procesar tu solicitud.</p>
+
+                <!-- Empieza el formulario (por ahora no manda a ningún lado, action="#") -->
+                <form action="#" method="post">
+
+                    <!-- CAMPO: Nombre -->
+                    <div class="campo">
+                        <label class="campo__etiqueta" for="nombre">Nombre completo:</label>
+                        <!-- required = obligatorio. pattern = revisa que sean solo letras, mínimo nombre y apellido -->
+                        <input class="campo__entrada" type="text" id="nombre" name="nombre"
+                               placeholder="Ej. Juan Pérez" autocomplete="name" required
+                               pattern="[A-Za-zÁÉÍÓÚÜÑáéíóúüñ']{2,}( [A-Za-zÁÉÍÓÚÜÑáéíóúüñ']{2,})+"
+                               title="Escribe tu nombre y apellido, solo con letras">
+                        <!-- Texto de ayuda debajo del campo -->
+                        <small class="campo__ayuda">Escribe tu nombre completo tal como figura en tus documentos.</small>
+                        <!-- Mensajes de error (el CSS decide cuándo mostrarlos) -->
+                        <span class="campo__error campo__error--vacio">El nombre es obligatorio.</span>
+                        <span class="campo__error campo__error--formato">Escribe nombre y apellido, solo con letras.</span>
+                    </div>
+
+                    <!-- CAMPO: Correo -->
+                    <div class="campo">
+                        <label class="campo__etiqueta" for="correo">Correo electrónico:</label>
+                        <!-- El pattern pide un @ y un dominio de al menos 3 letras antes del punto (sin números) -->
+                        <input class="campo__entrada" type="email" id="correo" name="correo"
+                               placeholder="ejemplo@correo.com" autocomplete="email" required
+                               pattern="[A-Za-z0-9._%+\-]+@[A-Za-z\-]{3,}(\.[A-Za-z]{2,})+"
+                               title="Escribe un correo con un dominio de al menos 3 letras antes del punto, sin números, por ejemplo nombre@gmail.com">
+                        <small class="campo__ayuda">Debe incluir un '@' y un dominio de al menos 3 letras antes del punto, sin números (ej. nombre@gmail.com).</small>
+                        <span class="campo__error campo__error--vacio">El correo es obligatorio.</span>
+                        <span class="campo__error campo__error--formato">Correo no válido: el dominio debe tener al menos 3 letras y no puede tener números (ej. nombre@gmail.com).</span>
+                    </div>
+
+                    <!-- CAMPO: Teléfono -->
+                    <div class="campo">
+                        <label class="campo__etiqueta" for="telefono">Número de teléfono:</label>
+                        <!-- Tiene que empezar con 809, 829 o 849 y luego 7 números (los guiones son opcionales) -->
+                        <input class="campo__entrada" type="tel" id="telefono" name="telefono"
+                               placeholder="809-000-0000" inputmode="numeric" autocomplete="tel" required
+                               pattern="(809|829|849)-?[0-9]{3}-?[0-9]{4}"
+                               maxlength="12"
+                               title="809, 829 o 849 seguido de 7 dígitos">
+                        <small class="campo__ayuda">Formato válido: 809, 829 o 849 seguido de 7 dígitos.</small>
+                        <span class="campo__error campo__error--vacio">El teléfono es obligatorio.</span>
+                        <span class="campo__error campo__error--formato">Debe empezar con 809, 829 o 849 y tener 7 dígitos más.</span>
+                    </div>
+
+                    <!-- CAMPO: Cédula -->
+                    <div class="campo">
+                        <label class="campo__etiqueta" for="cedula">Cédula de identidad:</label>
+                        <!-- 11 números en formato 3-7-1, con o sin guiones -->
+                        <input class="campo__entrada" type="text" id="cedula" name="cedula"
+                               placeholder="000-0000000-0" inputmode="numeric" required
+                               pattern="[0-9]{3}-?[0-9]{7}-?[0-9]"
+                               maxlength="13"
+                               title="11 dígitos en formato 3-7-1, con o sin guiones">
+                        <small class="campo__ayuda">Formato: 11 dígitos divididos en 3-7-1 (con o sin guiones).</small>
+                        <span class="campo__error campo__error--vacio">La cédula es obligatoria.</span>
+                        <span class="campo__error campo__error--formato">Debe tener 11 dígitos, solo números (formato 000-0000000-0).</span>
+                    </div>
+
+                    <!-- CAMPO: Fecha de la cita -->
+                    <div class="campo">
+                        <label class="campo__etiqueta" for="fecha">Fecha preferida de cita:</label>
+                        <!-- type="date" muestra un calendario para elegir el día -->
+                        <input class="campo__entrada" type="date" id="fecha" name="fecha" required>
+                        <small class="campo__ayuda">Selecciona el día en que deseas ser atendido.</small>
+                        <span class="campo__error campo__error--formato">Selecciona una fecha para la cita.</span>
+                    </div>
+
+                    <!-- CAMPO: Presupuesto (barra deslizante) -->
+                    <div class="campo">
+                        <label class="campo__etiqueta" for="presupuesto">Presupuesto estimado (USD):</label>
+                        <div class="presupuesto">
+                            <!-- Valor mínimo a la izquierda -->
+                            <span>$100</span>
+                            <!-- La barra va de 100 a 5000, de 100 en 100, y empieza en 500 -->
+                            <input type="range" id="presupuesto" name="presupuesto" min="100" max="5000" step="100" value="500">
+                            <!-- Valor máximo a la derecha -->
+                            <span>$5,000</span>
+                        </div>
+                        <small class="campo__ayuda">Desliza para seleccionar tu rango de inversión aproximado.</small>
+                    </div>
+
+                    <!-- Botón para enviar todo el formulario -->
+                    <button class="boton" type="submit">Enviar formulario</button>
+                </form>
+            </article>
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA: lo último de la página -->
+    <footer class="pie">
+        <h3 class="pie__titulo">Ciencia y el Cerebro Humano</h3>
+        <p class="pie__texto">Conociendo el órgano más complejo del cuerpo humano</p>
+        <!-- &copy; es el símbolo © -->
+        <p class="pie__texto">&copy; Wilenny</p>
+    </footer>
+
+</div>
+</body>
+</html>
